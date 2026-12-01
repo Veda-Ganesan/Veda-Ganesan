@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Veda Ganesan | Cornell Dyson, Finance and Economics</title>
+<meta name="description" content="Veda Ganesan is a first-year student at Cornell's Dyson School of Applied Economics and Management, focused on investment banking, venture capital, and economic research.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Veda Ganesan | Cornell Dyson, Finance and Economics">
+<meta property="og:description" content="First-year at Cornell Dyson. Investment banking, venture capital, and economic research.">
+<meta name="theme-color" content="#3d405b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233d405b'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='36' font-weight='700' text-anchor='middle' fill='%23f2cc8f'%3EV%3C/text%3E%3C/svg%3E">
+
+<style>
+  :root {
+    --cream: #f4f1de;
+    --cream-soft: #faf8ee;
+    --coral: #e07a5f;
+    --coral-deep: #b2503a;
+    --coral-tint: #f4d0c5;
+    --navy: #3d405b;
+    --navy-soft: #5b5e78;
+    --sage: #81b29a;
+    --sage-tint: #d3e5da;
+    --sand: #f2cc8f;
+    --sand-tint: #f9e8c1;
+
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+    --nav-h: 3.5rem;
+    --wrap: 62rem;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    background: var(--cream);
+    color: var(--navy);
+    font-family: var(--sans);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+
+  h1, h2, h3, h4 { font-family: var(--serif); line-height: 1.15; margin: 0; }
+  p { margin: 0; }
+  ul { margin: 0; padding: 0; list-style: none; }
+  a { color: inherit; }
+
+  :focus-visible {
+    outline: 3px solid var(--coral);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  .wrap {
+    width: 100%;
+    max-width: var(--wrap);
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+
+  section[id] { scroll-margin-top: calc(var(--nav-h) + 0.5rem); }
+
+  /* ---------- Nav ---------- */
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--navy);
+    color: var(--cream);
+    height: var(--nav-h);
+  }
+  .nav .wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 100%;
+    gap: 1rem;
+  }
+  .nav__brand {
+    font-family: var(--serif);
+    font-size: 1.15rem;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .nav nav { min-width: 0; }
+  .nav__links {
+    display: flex;
+    gap: 0.25rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin-right: -0.5rem;
+  }
+  .nav__links::-webkit-scrollbar { display: none; }
+  .nav__links a {
+    display: block;
+    padding: 0.5rem 0.7rem;
+    font-size: 0.95rem;
+    text-decoration: none;
+    white-space: nowrap;
+    border-bottom: 3px solid transparent;
+    color: #e6e3cf;
+  }
+  .nav__links a:hover { color: #fff; }
+  .nav__links a[aria-current="true"] {
+    color: #fff;
+    border-bottom-color: var(--sand);
+  }
+  .nav :focus-visible { outline-color: var(--sand); }
+
+  @media (max-width: 34rem) {
+    .nav__brand { display: none; }
+    .nav .wrap { justify-content: center; }
+    .nav nav { width: 100%; }
+    .nav__links { width: 100%; justify-content: space-between; margin-right: 0; }
+    .nav .wrap { padding-inline: 0.5rem; }
+    .nav__links { gap: 0; }
+    .nav__links a { padding-inline: 0.4rem; font-size: 0.88rem; }
+  }
+
+  /* ---------- Hero ---------- */
+  .hero { padding: 2.5rem 0 3.5rem; overflow: hidden; }
+  .hero .wrap {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.25rem;
+    align-items: center;
+    justify-items: center;
+    text-align: center;
+  }
+
+  .portrait {
+    position: relative;
+    width: min(15rem, 62vw);
+    aspect-ratio: 4 / 5;
+    isolation: isolate;
+  }
+  .portrait__frame {
+    position: absolute;
+    inset: 0;
+    border-radius: 999px 999px 1.25rem 1.25rem;
+    overflow: hidden;
+    background: var(--sage-tint);
+    border: 4px solid var(--cream-soft);
+    box-shadow: 0 0 0 3px var(--navy);
+  }
+  .portrait__frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 18%;
+    display: block;
+  }
+  .portrait::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform: translate(0.9rem, 0.9rem);
+    border-radius: 999px 999px 1.25rem 1.25rem;
+    background: var(--sand);
+    z-index: -2;
+  }
+  .portrait::after {
+    content: "";
+    position: absolute;
+    width: 28%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--coral);
+    left: -9%;
+    bottom: 10%;
+    z-index: -1;
+  }
+  .portrait__placeholder {
+    width: 100%;
+    height: 100%;
+    display: grid;
+    place-items: center;
+    background: var(--sage-tint);
+    color: var(--navy);
+    font-family: var(--serif);
+    font-size: 4rem;
+    font-weight: 700;
+  }
+
+  .hero__name {
+    font-size: clamp(2.6rem, 9vw, 4.6rem);
+    letter-spacing: -0.02em;
+    font-weight: 700;
+  }
+  .hero__title {
+    margin-top: 0.85rem;
+    font-size: 1.15rem;
+    max-width: 30rem;
+    color: var(--navy);
+  }
+  .hero__focus {
+    margin-top: 1.1rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    justify-content: center;
+  }
+  .hero__focus li {
+    background: var(--sage-tint);
+    border: 1px solid var(--sage);
+    padding: 0.2rem 0.75rem;
+    border-radius: 999px;
+    font-size: 0.9rem;
+  }
+  .hero__actions {
+    margin-top: 1.75rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    justify-content: center;
+  }
+
+  .btn {
+    display: inline-block;
+    padding: 0.7rem 1.35rem;
+    border-radius: 0.6rem;
+    font-weight: 600;
+    text-decoration: none;
+    border: 2px solid var(--navy);
+    transition: background-color 0.15s, color 0.15s;
+  }
+  .btn--solid { background: var(--navy); color: var(--cream); }
+  .btn--solid:hover { background: #2c2e44; }
+  .btn--line { background: transparent; color: var(--navy); }
+  .btn--line:hover { background: var(--sand-tint); }
+
+  @media (min-width: 52rem) {
+    .hero { padding: 4.5rem 0 5.5rem; }
+    .hero .wrap {
+      grid-template-columns: 1.25fr 1fr;
+      gap: 4rem;
+      text-align: left;
+      justify-items: stretch;
+    }
+    .hero__text { order: 1; }
+    .portrait { order: 2; width: min(21rem, 100%); justify-self: center; }
+    .hero__title, .hero__focus, .hero__actions { justify-content: flex-start; }
+    .hero__title { max-width: 34rem; }
+  }
+
+  /* ---------- Sections ---------- */
+  .section { padding: 3.5rem 0; }
+  .section--soft { background: var(--cream-soft); }
+  .section__title {
+    font-size: clamp(1.8rem, 5vw, 2.4rem);
+    margin-bottom: 1.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+  }
+  .section__title::after {
+    content: "";
+    flex: 1;
+    height: 3px;
+    border-radius: 3px;
+    background: linear-gradient(to right, var(--sand), var(--sage) 70%, transparent);
+  }
+
+  /* About */
+  .about p {
+    max-width: 40rem;
+    font-family: var(--serif);
+    font-size: 1.25rem;
+    line-height: 1.65;
+  }
+
+  /* Experience */
+  .group + .group { margin-top: 2.75rem; }
+  .group__title {
+    font-size: 1.3rem;
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  .group__title::before {
+    content: "";
+    width: 0.8rem;
+    height: 0.8rem;
+    border-radius: 50%;
+    background: var(--dot, var(--coral));
+    flex: none;
+  }
+
+  .entry {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.35rem 2rem;
+    padding: 1.4rem 0;
+    border-top: 1px solid rgba(61, 64, 91, 0.2);
+  }
+  .entry:last-child { border-bottom: 1px solid rgba(61, 64, 91, 0.2); }
+  .entry__when { font-size: 0.95rem; color: var(--navy-soft); }
+  .entry__when span { display: block; }
+  .entry__role { font-family: var(--serif); font-size: 1.2rem; font-weight: 700; }
+  .entry__company { margin-top: 0.1rem; color: var(--coral-deep); font-weight: 600; }
+  .entry__bullets { margin-top: 0.75rem; display: grid; gap: 0.55rem; }
+  .entry__bullets li { position: relative; padding-left: 1.2rem; }
+  .entry__bullets li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.62em;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 2px;
+    background: var(--sage);
+  }
+  .entry__bullets a { color: var(--coral-deep); font-weight: 600; }
+
+  @media (min-width: 46rem) {
+    .entry { grid-template-columns: 11rem 1fr; }
+    .entry__when { padding-top: 0.25rem; }
+  }
+
+  /* Education */
+  .edu-grid { display: grid; gap: 1.25rem; }
+  .edu-card {
+    background: var(--cream);
+    border: 2px solid var(--navy);
+    border-radius: 1rem;
+    padding: 1.5rem;
+    box-shadow: 6px 6px 0 var(--card-shadow, var(--sage));
+  }
+  .edu-card h3 { font-size: 1.35rem; }
+  .edu-card__school { margin-top: 0.15rem; color: var(--navy-soft); font-size: 0.98rem; }
+  .edu-card__meta { margin-top: 0.75rem; font-weight: 600; }
+  .edu-card__degree { margin-top: 0.1rem; }
+  .edu-card ul { margin-top: 1rem; display: flex; flex-wrap: wrap; gap: 0.45rem; }
+  .edu-card li {
+    background: var(--tag, var(--sage-tint));
+    padding: 0.2rem 0.7rem;
+    border-radius: 0.5rem;
+    font-size: 0.9rem;
+  }
+  @media (min-width: 52rem) {
+    .edu-grid { grid-template-columns: 1fr 1fr; align-items: start; }
+  }
+
+  .honors { margin-top: 2.25rem; }
+  .honors h3 { font-size: 1.2rem; margin-bottom: 0.75rem; }
+
+  /* Skills tag grid */
+  .skill-block + .skill-block { margin-top: 2rem; }
+  .skill-block h3 { font-size: 1.2rem; margin-bottom: 0.75rem; }
+  .tags {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
+    gap: 0.6rem;
+  }
+  .tags--wide { grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); }
+  .tag {
+    background: var(--tag-bg, var(--sage-tint));
+    border: 1px solid var(--tag-line, var(--sage));
+    border-radius: 0.6rem;
+    padding: 0.55rem 0.75rem;
+    text-align: center;
+    font-size: 0.95rem;
+    line-height: 1.3;
+    display: grid;
+    place-items: center;
+  }
+  .tags--sand { --tag-bg: var(--sand-tint); --tag-line: var(--sand); }
+  .tags--coral { --tag-bg: var(--coral-tint); --tag-line: var(--coral); }
+
+  /* Contact */
+  .contact { background: var(--navy); color: var(--cream); }
+  .contact .section__title::after {
+    background: linear-gradient(to right, var(--sand), var(--coral) 60%, transparent);
+  }
+  .contact p { max-width: 34rem; font-size: 1.15rem; }
+  .contact__actions { margin-top: 1.75rem; display: grid; gap: 0.9rem; max-width: 26rem; }
+  .contact .btn { text-align: center; border-color: var(--sand); }
+  .contact .btn--solid { background: var(--sand); color: var(--navy); }
+  .contact .btn--solid:hover { background: #f6dba9; }
+  .contact .btn--line { color: var(--cream); }
+  .contact .btn--line:hover { background: rgba(244, 241, 222, 0.12); }
+  .contact :focus-visible { outline-color: var(--sand); }
+  .contact__email { margin-top: 1.25rem; font-size: 1rem; color: #d9d6c2; word-break: break-all; }
+  .contact__email a { color: var(--cream); }
+  @media (min-width: 34rem) {
+    .contact__actions { grid-template-columns: 1fr 1fr; max-width: 30rem; }
+  }
+
+  .footer {
+    background: #2f3148;
+    color: #bdbaa6;
+    padding: 1.1rem 0;
+    font-size: 0.9rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .btn { transition: none; }
+  }
+</style>
+</head>
+
+<body id="top">
+
+<header class="nav">
+  <div class="wrap">
+    <a class="nav__brand" href="#top">Veda Ganesan</a>
+    <nav aria-label="Primary">
+      <div class="nav__links">
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#education">Education</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="name">
+    <div class="wrap">
+      <div class="hero__text">
+        <h1 class="hero__name" id="name">Veda Ganesan</h1>
+        <p class="hero__title">Freshman in Applied Economics and Management at the Dyson School, Cornell University</p>
+        <ul class="hero__focus" aria-label="Areas of focus">
+          <li>Investment banking</li>
+          <li>Venture capital</li>
+          <li>Economic research</li>
+        </ul>
+        <div class="hero__actions">
+          <a class="btn btn--solid" href="#contact">Get in touch</a>
+          <a class="btn btn--line" href="#experience">See experience</a>
+        </div>
+      </div>
+
+      <div class="portrait">
+        <div class="portrait__frame" id="portraitFrame">
+          <img id="portraitImg" src="Veda_Ganesan_Headshot.png" width="880" height="746" alt="Veda Ganesan smiling, wearing glasses and a navy blazer, outdoors in front of autumn leaves">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section class="section section--soft about" id="about" aria-labelledby="about-h">
+    <div class="wrap">
+      <h2 class="section__title" id="about-h">About</h2>
+      <p>I'm a first-year student at Cornell's Dyson School of Applied Economics and Management, building a foundation for a career in investment banking, venture capital, and economic research. At Samatva Wealth Management I built and presented 40+ investment theses using DCF and comparable-company models, and I published a paper on ESG-based startup valuation. Outside of class, I host the Sustainable Cents podcast on impact investing and lead the nonprofit DFW Gen Green.</p>
+    </div>
+  </section>
+
+  <!-- Experience -->
+  <section class="section" id="experience" aria-labelledby="exp-h">
+    <div class="wrap">
+      <h2 class="section__title" id="exp-h">Experience</h2>
+
+      <div class="group" style="--dot: var(--coral)">
+        <h3 class="group__title">Finance</h3>
+
+        <article class="entry">
+          <div class="entry__when"><span>Oct 2025 to Mar 2026</span><span>Remote</span></div>
+          <div>
+            <h4 class="entry__role">Finance Academy Scholar</h4>
+            <p class="entry__company">Morgan Stanley</p>
+            <ul class="entry__bullets">
+              <li>Shadowed a Morgan Stanley associate to gain insight into investment banking, capital markets, sales and trading, and research.</li>
+              <li>Led a team of 10 to develop and pitch a startup (value proposition, go-to-market strategy, forecasted financials) to Morgan Stanley associates, and facilitated the team's Southwest Airlines debt issuance presentation to Southwest leadership.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="entry">
+          <div class="entry__when"><span>May 2025 to Aug 2026</span><span>Remote</span></div>
+          <div>
+            <h4 class="entry__role">Financial Analyst Intern</h4>
+            <p class="entry__company">Samatva Wealth Management, LLC</p>
+            <ul class="entry__bullets">
+              <li>Analyzed SEC filings to build and present 40+ investment theses with DCF and comparable-company financial models to senior leadership.</li>
+              <li>Initiated CFO services and KPIs for a local clinic after analyzing cost structures, projected cash flows, and management profiles, and mentored 8 student externs in equities, startup pitching, accounting, options, and futures.</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+
+      <div class="group" style="--dot: var(--sage)">
+        <h3 class="group__title">Research</h3>
+
+        <article class="entry">
+          <div class="entry__when"><span>2025</span></div>
+          <div>
+            <h4 class="entry__role">Published author and presenter</h4>
+            <p class="entry__company">International Conference on Finance, Economics, Management and IT Business</p>
+            <ul class="entry__bullets">
+              <li>Published and presented <em>Unicorn Illusions: A Novel Approach to Startup Valuation Using ESG</em> at the 7th conference proceedings (pages 232 to 242).</li>
+              <li><a href="https://www.scitepress.org/PublishedPapers/2025/134289" target="_blank" rel="noopener">Read the paper on SciTePress</a></li>
+            </ul>
+          </div>
+        </article>
+      </div>
+
+      <div class="group" style="--dot: var(--sand)">
+        <h3 class="group__title">Leadership and media</h3>
+
+        <article class="entry">
+          <div class="entry__when"><span>May 2023 to present</span><span>Flower Mound, TX</span></div>
+          <div>
+            <h4 class="entry__role">Researcher, Scriptwriter, and Host</h4>
+            <p class="entry__company">Sustainable Cents Podcast</p>
+            <ul class="entry__bullets">
+              <li>Develop and host debates, analyses, and interviews on impact investing, sustainable business, monetary policy, and ESG, working with methane scientists, economics professors, and local businesses.</li>
+              <li>Scaled the podcast to 8,000 regular listeners across 27 countries, with features on CCL Radio and the Wharton Global Youth Program.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="entry">
+          <div class="entry__when"><span>Mar 2023 to present</span><span>Flower Mound, TX</span></div>
+          <div>
+            <h4 class="entry__role">Founder and Executive Director</h4>
+            <p class="entry__company">DFW Gen Green, 501(c)(3) nonprofit</p>
+            <ul class="entry__bullets">
+              <li>Led meetings with the Lewisville ISD board on EV infrastructure, ensuring alternative-fuel buses were added to the LISD Bond.</li>
+              <li>Worked with 9 sponsors to mobilize 50+ student artists for a regional sustainable art show with 150 attendees, and published <em>EcoTales: Brooke Bottle's Journey</em>, raising about $2,500 in sales.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="entry">
+          <div class="entry__when"><span>Jan 2024 to Jan 2025</span><span>Flower Mound, TX</span></div>
+          <div>
+            <h4 class="entry__role">Founding President (elected)</h4>
+            <p class="entry__company">Texas DECA, District 12</p>
+            <ul class="entry__bullets">
+              <li>Mobilized 4,000+ members across 42 chapters to donate 44,000 oz. of canned goods to 12 North Texas food banks.</li>
+              <li>Designed the Cross-Chapter Partnership Program, pairing 14 developing and experienced chapters, and pioneered 9 leadership toolkits and monthly summits with 40 chapters each.</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Education -->
+  <section class="section section--soft" id="education" aria-labelledby="edu-h">
+    <div class="wrap">
+      <h2 class="section__title" id="edu-h">Education</h2>
+
+      <div class="edu-grid">
+        <article class="edu-card" style="--card-shadow: var(--coral); --tag: var(--coral-tint)">
+          <h3>Cornell University</h3>
+          <p class="edu-card__school">SC Johnson College of Business, Charles H. Dyson School of Applied Economics and Management</p>
+          <p class="edu-card__meta">Ithaca, NY &nbsp;|&nbsp; Expected May 2030</p>
+          <p class="edu-card__degree">B.S. in Applied Economics and Management</p>
+          <ul aria-label="Cornell activities and awards">
+            <li>Meinig Family National Scholar</li>
+            <li>Scholars of Finance</li>
+            <li>Finance Career Catalyst</li>
+            <li>Dyson Leadership Fellow</li>
+            <li>Dean's Student Advisory Council, Freshman Representative</li>
+            <li>Citi x Cornell SOF x SWIB Stock Pitch Competition Winner</li>
+          </ul>
+        </article>
+
+        <article class="edu-card" style="--card-shadow: var(--sage); --tag: var(--sage-tint)">
+          <h3>Edward S. Marcus High School</h3>
+          <p class="edu-card__school">Flower Mound, TX</p>
+          <p class="edu-card__meta">May 2026</p>
+          <p class="edu-card__degree">High School Diploma, Multidisciplinary Endorsement</p>
+          <ul aria-label="High school awards">
+            <li>Salutatorian</li>
+            <li>National Merit Finalist</li>
+            <li>3x PVSA Gold</li>
+            <li>1st Place, TX DECA Finance Case Study Challenge</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="honors">
+        <h3>Additional honors</h3>
+        <div class="tags tags--wide tags--sand">
+          <span class="tag">U.S. Presidential Scholar</span>
+          <span class="tag">Distinguished Young Woman of Texas, At-Large</span>
+          <span class="tag">2nd Place, IE University Policy Dilemma</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section class="section" id="skills" aria-labelledby="skills-h">
+    <div class="wrap">
+      <h2 class="section__title" id="skills-h">Skills</h2>
+
+      <div class="skill-block">
+        <h3>Technical and professional</h3>
+        <div class="tags">
+          <span class="tag">Excel</span>
+          <span class="tag">PowerPoint</span>
+          <span class="tag">Word</span>
+          <span class="tag">DCF modeling</span>
+          <span class="tag">Comparable company analysis</span>
+          <span class="tag">SEC filing analysis</span>
+          <span class="tag">Team leadership</span>
+          <span class="tag">Public speaking</span>
+          <span class="tag">Interpersonal communication</span>
+          <span class="tag">Critical reasoning</span>
+        </div>
+      </div>
+
+      <div class="skill-block">
+        <h3>Certifications</h3>
+        <div class="tags tags--wide tags--sand">
+          <span class="tag">BlackRock for Universities</span>
+          <span class="tag">BofA Investment Banking Job Simulation</span>
+          <span class="tag">CFI Excel Fundamentals: Formulas for Finance</span>
+        </div>
+      </div>
+
+      <div class="skill-block">
+        <h3>Interests</h3>
+        <div class="tags tags--coral">
+          <span class="tag">Photography</span>
+          <span class="tag">Videography</span>
+          <span class="tag">Filmmaking</span>
+          <span class="tag">Piano</span>
+          <span class="tag">Aikido</span>
+          <span class="tag">Upcycled art</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="section contact" id="contact" aria-labelledby="contact-h">
+    <div class="wrap">
+      <h2 class="section__title" id="contact-h">Contact</h2>
+      <p>I'm looking for opportunities in investment banking, venture capital, and economic research and analysis. Email or LinkedIn is the fastest way to reach me.</p>
+      <div class="contact__actions">
+        <a class="btn btn--solid" href="mailto:vedasganesan@gmail.com">Email me</a>
+        <a class="btn btn--line" href="https://www.linkedin.com/in/veda-ganesan" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+      <p class="contact__email">vedasganesan@gmail.com</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">&copy; 2026 Veda Ganesan</div>
+</footer>
+
+<script>
+(function () {
+  // Photo fallback: swap in a clean placeholder if the image can't load.
+  var img = document.getElementById('portraitImg');
+  var frame = document.getElementById('portraitFrame');
+  function usePlaceholder() {
+    if (!frame || frame.querySelector('.portrait__placeholder')) return;
+    var ph = document.createElement('div');
+    ph.className = 'portrait__placeholder';
+    ph.setAttribute('role', 'img');
+    ph.setAttribute('aria-label', 'Veda Ganesan');
+    ph.textContent = 'VG';
+    frame.replaceChildren(ph);
+  }
+  if (img) {
+    img.addEventListener('error', usePlaceholder);
+    if (img.complete && img.naturalWidth === 0) usePlaceholder();
+  }
+
+  // Highlight the nav link for the section in view.
+  var links = Array.prototype.slice.call(document.querySelectorAll('.nav__links a'));
+  var map = {};
+  links.forEach(function (a) { map[a.getAttribute('href').slice(1)] = a; });
+
+  function setActive(id) {
+    links.forEach(function (a) { a.removeAttribute('aria-current'); });
+    if (map[id]) {
+      map[id].setAttribute('aria-current', 'true');
+      // keep the active link visible in the scrollable mobile nav
+      var box = map[id].parentElement;
+      if (box.scrollWidth > box.clientWidth) {
+        box.scrollTo({ left: map[id].offsetLeft - 16, behavior: 'auto' });
+      }
+    }
+  }
+
+  var sections = Object.keys(map).map(function (id) { return document.getElementById(id); }).filter(Boolean);
+
+  function onScroll() {
+    var y = window.scrollY + 90;
+    var current = null;
+    sections.forEach(function (s) { if (s.offsetTop <= y) current = s.id; });
+    if ((window.innerHeight + window.scrollY) >= document.documentElement.scrollHeight - 4) {
+      current = sections[sections.length - 1].id;
+    }
+    setActive(current);
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  onScroll();
+})();
+</script>
+</body>
+</html>
